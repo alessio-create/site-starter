@@ -5,7 +5,7 @@ import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
-import { site, img, priceLabel, telHref, bookHref, hasAreaPages } from '../../lib/site.ts';
+import { site, img, priceLabel, telHref, bookHref, hasAreaPages, TO_VERIFY } from '../../lib/site.ts';
 import { service as serviceLd, faqPage } from '../../lib/jsonld.ts';
 import type { Service } from '../../content/schema.ts';
 
@@ -82,7 +82,7 @@ const others = site.services.filter((o) => o.slug !== s.slug).slice(0, 3);
         <dl>
           <div>
             <dt>Price</dt>
-            <dd>{priceLabel(s.price)}</dd>
+            <dd>{s.price === TO_VERIFY ? TO_VERIFY : priceLabel(s.price)}</dd>
           </div>
           {
             s.duration && (
