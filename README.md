@@ -1,3 +1,5 @@
+<img src="docs/media/banner.svg" width="100%" alt="Site Starter: sites for local businesses that rank, load fast and convert. Astro, zero JS, SEO and AI search, MIT.">
+
 # Site Starter for local service businesses
 
 An Astro starter that turns one content file into a fast, accessible website for a clinic, studio, trade or practice, built to win local search and AI answers and to turn visitors into calls and bookings. It ships with a Claude Code skill, `/site`, that goes from a short brief to a finished site and refuses to call it ready until every fact is verified and every check passes.
