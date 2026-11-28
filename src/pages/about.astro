@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, img, clip } from '../lib/site.ts';
+
+const { about, business: b, legal } = site;
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('');
+---
+
+<Base
+  title={`About ${b.name}`}
+  description={clip(about.story[0])}
+  path="/about/"
+  crumbs={[{ name: 'About', path: '/about/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About {b.name}</p>
+      <h1>{about.headline}</h1>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap two-col">
+      <div class="prose">
+        {about.story.map((p) => <p>{p}</p>)}
+        {typeof b.founded === 'number' && <p class="muted">Founded in {b.founded}.</p>}
+      </div>
+      {
+        about.image ? (
+          <Image src={img(about.image.src)} alt={about.image.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 55vw, 100vw" />
+        ) : (
+          site.credentials.length > 0 && (
+            <ul class="check-list">
+              {site.credentials.map((c) => (
+                <li>
+                  <Icon name="check" />
+                  {c}
+                </li>
+              ))}
+            </ul>
+          )
+        )
+      }
+    </div>
+  </section>
+
+  {
+    site.team.length > 0 && (
+      <section class="section" aria-labelledby="team-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="team-title">Who you will see</h2>
+          </div>
+          <ul class="team">
+            {site.team.map((m) => (
+              <li class="card">
+                {m.image ? <Image src={img(m.image.src)} alt={m.image.alt} width={160} height={160} /> : <span class="monogram" aria-hidden="true">{initials(m.name)}</span>}
+                <h3>{m.name}</h3>
+                <p>
+                  <strong>{m.role}</strong>
+                </p>
+                <p>{m.bio}</p>
+                {m.credentials.length > 0 && (
+                  <ul class="check-list">
+                    {m.credentials.map((c) => (
+                      <li>
+                        <Icon name="check" />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section tint" aria-labelledby="legal-title">
+    <div class="wrap prose">
+      <h2 id="legal-title">Business details</h2>
+      <p>
+        {legal.entityName}{legal.registration && <>, registration {legal.registration}</>}{legal.vatId && <>, VAT {legal.vatId}</>}.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

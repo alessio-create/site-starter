@@ -1,0 +1,64 @@
+---
+// A starting template, not legal advice. It stays marked [TO VERIFY with your lawyer] until
+// legal.policiesReviewedOn is set in site.ts, and npm run check reports it until then.
+import Base from '../layouts/Base.astro';
+import { site, addressLine } from '../lib/site.ts';
+
+const { legal, contact: c } = site;
+const reviewed = legal.policiesReviewedOn;
+const booking = c.bookingUrl && new URL(c.bookingUrl).hostname;
+---
+
+<Base
+  title="Privacy policy"
+  description={`How ${site.business.name} collects, uses and protects personal data from calls, emails, bookings and this website.`}
+  path="/privacy/"
+  crumbs={[{ name: 'Privacy', path: '/privacy/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Privacy policy</h1>
+      {reviewed && <p class="lead">Last updated {reviewed}.</p>}
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap prose">
+      {
+        !reviewed && (
+          <p class="to-verify">
+            [TO VERIFY with your lawyer] This page is a starting template, not legal advice. Have it reviewed for your country and
+            trade, then set legal.policiesReviewedOn in src/content/site.ts.
+          </p>
+        )
+      }
+      <h2>Who we are</h2>
+      <p>
+        {legal.entityName}, {addressLine}, is responsible for the personal data described here. Contact us at {c.email} or {c.phone}.
+      </p>
+      <h2>What we collect and why</h2>
+      <p>
+        When you call, email or book, we use your name, contact details and what you tell us to answer you, arrange your appointment
+        and provide our services. We keep records our trade and tax rules require.
+      </p>
+      {
+        booking && (
+          <p>
+            Online booking runs on {booking}, a separate provider that processes your booking details under its own privacy policy.
+          </p>
+        )
+      }
+      <h2>This website</h2>
+      <p>
+        This site has no analytics, advertising trackers or contact forms. Our hosting provider keeps short technical logs, such as IP
+        addresses, to keep the site secure.
+      </p>
+      <h2>How long we keep data</h2>
+      <p>Only as long as needed for the purposes above or as the law requires.</p>
+      <h2>Your rights</h2>
+      <p>
+        You can ask for a copy of your data, ask us to correct or delete it, or object to how we use it. Write to {c.email}. You can
+        also complain to your data protection authority.
+      </p>
+    </div>
+  </section>
+</Base>

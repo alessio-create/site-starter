@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { site, nav, telHref, bookHref } from '../lib/site.ts';
+
+const here = Astro.url.pathname;
+const current = (href: string) => (here.startsWith(href) ? 'page' : undefined);
+---
+
+<header class="site-header">
+  {
+    site.demo && (
+      <p class="demo-banner">
+        Fictional demo business. Replace the content in <code>src/content/site.ts</code>.
+      </p>
+    )
+  }
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      <strong>{site.business.name}</strong>
+      <span>{site.business.trade}</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Main">
+      <ul>
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} aria-current={current(n.href)}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="phone-link" href={telHref(site.contact.phone)}><Icon name="phone" />{site.contact.phone}</a>
+      <a class="btn btn-primary" href={bookHref}>Book a visit</a>
+    </div>
+    <details class="nav-mobile">
+      <summary>Menu</summary>
+      <nav aria-label="Main, mobile">
+        <ul class="list-plain">
+          {
+            nav.map((n) => (
+              <li>
+                <a href={n.href} aria-current={current(n.href)}>
+                  {n.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

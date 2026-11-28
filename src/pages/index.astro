@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import VisitCard from '../components/VisitCard.astro';
+import { site, img, telHref, bookHref, hasAreaPages } from '../lib/site.ts';
+import { website, faqPage } from '../lib/jsonld.ts';
+
+const { business: b, hero } = site;
+const faqs = site.faq.slice(0, 5);
+const reviewTrust = site.reviewSummary
+  ? `${site.reviewSummary.rating.toFixed(1)} average from ${site.reviewSummary.count} ${site.reviewSummary.source} reviews`
+  : site.reviews.length
+    ? `${site.reviews.length} ${site.reviews.length === 1 ? 'review' : 'reviews'} on this page, each with its source`
+    : undefined;
+const trust = [...site.credentials, ...(reviewTrust ? [reviewTrust] : [])];
+---
+
+<Base
+  title={`${b.name}: ${b.tagline}`}
+  description={b.description}
+  path="/"
+  schema={[website(), ...(faqs.length ? [faqPage(faqs)] : [])]}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">{hero.eyebrow}</p>
+        <h1 id="hero-title">{hero.headline}</h1>
+        <p class="lead">{hero.subhead}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={bookHref}><Icon name="calendar" />Book online</a>
+          <a class="btn btn-secondary" href={telHref(site.contact.phone)}><Icon name="phone" />Call {site.contact.phone}</a>
+        </div>
+      </div>
+      {
+        hero.image ? (
+          <Image
+            src={img(hero.image.src)}
+            alt={hero.image.alt}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 960px) 40vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        ) : (
+          <VisitCard />
+        )
+      }
+    </div>
+  </section>
+
+  {
+    trust.length > 0 && (
+      <section class="trust" aria-label="Why people choose us">
+        <ul class="wrap">
+          {trust.map((t) => (
+            <li>
+              <Icon name="check" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">{site.headings.services}</h2>
+        </div>
+        <p>Every service has its own page with who it is for, how it works and what it costs.</p>
+      </div>
+      <ServiceCards services={site.services} />
+    </div>
+  </section>
+
+  {
+    site.process.length > 0 && (
+      <section class="section tint" aria-labelledby="process-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">How it works</p>
+              <h2 id="process-title">{site.headings.process}</h2>
+            </div>
+          </div>
+          <ol class="steps">
+            {site.process.map((s) => (
+              <li>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    site.reviews.length > 0 && (
+      <section class="section" aria-labelledby="reviews-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Reviews</p>
+              <h2 id="reviews-title">{site.headings.reviews}</h2>
+            </div>
+            {site.reviewSummary && (
+              <p>
+                <a href={site.reviewSummary.url}>
+                  Read all {site.reviewSummary.count} reviews on {site.reviewSummary.source}
+                </a>
+              </p>
+            )}
+          </div>
+          <Reviews />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    faqs.length > 0 && (
+      <section class="section tint" aria-labelledby="faq-title">
+        <div class="wrap two-col">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">{site.headings.faq}</h2>
+            <p class="muted" style="margin-top:1rem">
+              <a href="/faq/">All questions</a>
+            </p>
+          </div>
+          <Faq items={faqs} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    site.areas.list.length > 0 && (
+      <section class="section" aria-labelledby="areas-title">
+        <div class="wrap two-col">
+          <div>
+            <p class="eyebrow">Areas served</p>
+            <h2 id="areas-title">{site.headings.areas}</h2>
+            <ul class="list-plain area-list" style="margin-top:2rem">
+              {site.areas.list.map((a) =>
+                hasAreaPages ? (
+                  <li>
+                    <a href={`/areas/${a.slug}/`}>
+                      <span>{a.name}</span>
+                      <span>{a.travel ?? 'Details'}</span>
+                    </a>
+                  </li>
+                ) : (
+                  <li>{a.name}</li>
+                ),
+              )}
+            </ul>
+          </div>
+          {site.areas.map && (
+            <figure class="figure-frame">
+              <Image src={img(site.areas.map.src)} alt={site.areas.map.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 55vw, 100vw" />
+            </figure>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</Base>

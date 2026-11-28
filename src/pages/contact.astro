@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import VisitCard from '../components/VisitCard.astro';
+import { site, telHref, bookHref, addressLine, mapUrl } from '../lib/site.ts';
+
+const c = site.contact;
+---
+
+<Base
+  title="Contact and opening hours"
+  description={`Call ${c.phone}, book online or visit us at ${addressLine}. Opening hours, directions and how to reach ${site.business.name}.`}
+  path="/contact/"
+  crumbs={[{ name: 'Contact', path: '/contact/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Call, book online or drop by</h1>
+      <p class="lead">The fastest way to get an appointment is to book online. If you have a question first, call us.</p>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap hero-grid">
+      <div class="stack" style="--gap:2rem">
+        <div class="cards">
+          {
+            c.bookingUrl && (
+              <div class="card">
+                <h2 style="font-size:1.3rem">Book online</h2>
+                <p>Pick a time that suits you. You get a confirmation by email.</p>
+                <a class="btn btn-primary" href={bookHref}>
+                  <Icon name="calendar" />
+                  Book a visit
+                </a>
+              </div>
+            )
+          }
+          <div class="card">
+            <h2 style="font-size:1.3rem">Call us</h2>
+            <p>We answer during opening hours. Leave a message outside them and we call back.</p>
+            <a class="btn btn-secondary" href={telHref(c.phone)}><Icon name="phone" />{c.phone}</a>
+          </div>
+        </div>
+        <div class="prose">
+          <h2>Email and address</h2>
+          <p>
+            Email: {c.email.startsWith('[') ? c.email : <a href={`mailto:${c.email}`}>{c.email}</a>}
+            <br />
+            Address: {addressLine}
+          </p>
+          <p><a href={mapUrl}>Open in Google Maps</a></p>
+        </div>
+      </div>
+      <VisitCard />
+    </div>
+  </section>
+</Base>

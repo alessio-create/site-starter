@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import { site, img, priceLabel, telHref, bookHref, hasAreaPages } from '../../lib/site.ts';
+import { service as serviceLd, faqPage } from '../../lib/jsonld.ts';
+import type { Service } from '../../content/schema.ts';
+
+export function getStaticPaths() {
+  return site.services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const town = site.contact.address.locality;
+const path = `/services/${s.slug}/`;
+const others = site.services.filter((o) => o.slug !== s.slug).slice(0, 3);
+---
+
+<Base
+  title={`${s.name} in ${town}`}
+  description={s.short}
+  path={path}
+  crumbs={[
+    { name: 'Services', path: '/services/' },
+    { name: s.name, path },
+  ]}
+  schema={[serviceLd(s), ...(s.faq.length ? [faqPage(s.faq)] : [])]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{site.business.name}, {town}</p>
+      <h1>{s.name} in {town}</h1>
+      <p class="lead">{s.short}</p>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap page-grid">
+      <div class="stack" style="--gap:3rem">
+        <div class="prose">
+          {s.description.map((p) => <p>{p}</p>)}
+        </div>
+        {s.image && <Image src={img(s.image.src)} alt={s.image.alt} widths={[480, 800, 1200]} sizes="(min-width: 960px) 60vw, 100vw" />}
+        <div>
+          <h2>Who it is for</h2>
+          <ul class="check-list" style="margin-top:1.25rem">
+            {
+              s.forWho.map((w) => (
+                <li>
+                  <Icon name="check" />
+                  {w}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2>How it works</h2>
+          <ol class="steps" style="margin-top:1.5rem">
+            {
+              s.process.map((p) => (
+                <li>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        {
+          s.faq.length > 0 && (
+            <div>
+              <h2 style="margin-bottom:1.5rem">Questions about {s.name.toLowerCase()}</h2>
+              <Faq items={s.faq} />
+            </div>
+          )
+        }
+      </div>
+      <aside class="fact-box" aria-label="Price and booking">
+        <dl>
+          <div>
+            <dt>Price</dt>
+            <dd>{priceLabel(s.price)}</dd>
+          </div>
+          {
+            s.duration && (
+              <div>
+                <dt>Duration</dt>
+                <dd>{s.duration}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>Where</dt>
+            <dd>{site.contact.address.street}, {town}</dd>
+          </div>
+        </dl>
+        <a class="btn btn-primary" href={bookHref}><Icon name="calendar" />Book online</a>
+        <a class="btn btn-secondary" href={telHref(site.contact.phone)}><Icon name="phone" />Call {site.contact.phone}</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-title">Other services</h2>
+        {
+          hasAreaPages && (
+            <p>
+              We work with people from{' '}
+              {site.areas.list.map((a, i) => (
+                <>
+                  {i > 0 && (i === site.areas.list.length - 1 ? ' and ' : ', ')}
+                  <a href={`/areas/${a.slug}/`}>{a.name}</a>
+                </>
+              ))}
+              .
+            </p>
+          )
+        }
+      </div>
+      <ServiceCards services={others} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

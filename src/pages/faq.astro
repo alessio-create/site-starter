@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../lib/site.ts';
+import { faqPage } from '../lib/jsonld.ts';
+
+const groups = [
+  { title: 'General questions', items: site.faq, href: undefined },
+  ...site.services
+    .filter((s) => s.faq.length)
+    .map((s) => ({ title: s.name, items: s.faq, href: `/services/${s.slug}/` })),
+].filter((g) => g.items.length);
+const all = groups.flatMap((g) => g.items);
+---
+
+<Base
+  title="Frequently asked questions"
+  description={`Answers about appointments, prices, insurance and what to expect at ${site.business.name} in ${site.contact.address.locality}.`}
+  path="/faq/"
+  crumbs={[{ name: 'FAQ', path: '/faq/' }]}
+  schema={all.length ? [faqPage(all)] : []}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h1>Frequently asked questions</h1>
+      <p class="lead">Short, straight answers. If yours is not here, call us.</p>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap stack" style="--gap:4rem">
+      {
+        groups.map((g) => (
+          <div class="two-col">
+            <h2 style="font-size:clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem)">
+              {g.href ? <a href={g.href}>{g.title}</a> : g.title}
+            </h2>
+            <Faq items={g.items} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</Base>

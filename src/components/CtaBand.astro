@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { site, telHref, bookHref } from '../lib/site.ts';
+---
+
+<section class="inverse cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title">{site.cta.headline}</h2>
+    <p>{site.cta.text}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={bookHref}><Icon name="calendar" />Book online</a>
+      <a class="btn btn-secondary" href={telHref(site.contact.phone)}><Icon name="phone" />Call {site.contact.phone}</a>
+    </div>
+  </div>
+</section>

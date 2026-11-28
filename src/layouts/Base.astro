@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, theme, abs } from '../lib/site.ts';
+import { themeCss } from '../lib/theme.mjs';
+import { business, breadcrumbs } from '../lib/jsonld.ts';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import spaceGrotesk from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import sourceSerif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+
+interface Props {
+  /** Page title, without the business name (added for you). On the home page pass the full title. */
+  title: string;
+  /** 120 to 160 characters, written for a person scanning search results. */
+  description: string;
+  /** Canonical path with trailing slash, like "/services/back-pain/". Leave out on the 404 page. */
+  path?: string;
+  /** Breadcrumb trail after Home. Renders visible breadcrumbs and BreadcrumbList JSON-LD. */
+  crumbs?: { name: string; path: string }[];
+  /** Extra JSON-LD nodes for this page. The business node is always included. */
+  schema?: object[];
+  /** Social share image, path or absolute URL. */
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, crumbs, schema = [], image = '/og.png', noindex = false } = Astro.props;
+const fullTitle = path === '/' ? title : `${title} | ${site.business.name}`;
+const canonical = path ? abs(path) : undefined;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [business(), ...(crumbs ? [breadcrumbs(crumbs)] : []), ...schema],
+};
+const fonts = { 'cream-ink': [spaceGrotesk, inter], clinic: [sourceSerif, inter], trade: [archivo, inter] }[theme.name] ?? [];
+// A demo must never be indexed. Real sites only noindex the 404.
+const robots = noindex || site.demo ? 'noindex' : undefined;
+---
+
+<!doctype html>
+<html lang={site.lang} data-theme={theme.name} data-demo={site.demo ? 'true' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {robots && <meta name="robots" content={robots} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.business.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={abs(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={theme.colors.bg} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <style is:inline set:html={themeCss(theme)}></style>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      {
+        crumbs && (
+          <nav class="crumbs wrap" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <a href="/">Home</a>
+              </li>
+              {crumbs.map((c, i) => (
+                <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

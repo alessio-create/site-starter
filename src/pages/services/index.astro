@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site, clip } from '../../lib/site.ts';
+
+const town = site.contact.address.locality;
+---
+
+<Base
+  title={`Services in ${town}`}
+  description={clip(`${site.business.trade} services in ${town}: ${site.services.map((s) => s.name.toLowerCase()).join(', ')}.`)}
+  path="/services/"
+  crumbs={[{ name: 'Services', path: '/services/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{site.business.trade}</p>
+      <h1>Services in {town}</h1>
+      <p class="lead">Pick the one closest to your problem. Not sure? Call us and we will tell you on the phone.</p>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap">
+      <ServiceCards services={site.services} headingLevel="h2" />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

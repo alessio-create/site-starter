@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import { site, nav, telHref, bookHref, mapUrl, hoursRows } from '../lib/site.ts';
+const { business: b, contact: c, legal } = site;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>{b.name}</h2>
+      <address>
+        {c.address.street}<br />
+        {`${c.address.locality}, ${c.address.region} ${c.address.postalCode}`}<br />
+        <a href={telHref(c.phone)}>{c.phone}</a><br />
+        {c.email.startsWith('[') ? c.email : <a href={`mailto:${c.email}`}>{c.email}</a>}
+      </address>
+      <p class="inline-links"><a href={mapUrl}>Directions</a></p>
+    </div>
+    <div>
+      <h2>Opening hours</h2>
+      <dl class="hours">
+        {
+          hoursRows.map((h) => (
+            <div>
+              <dt>{h.days}</dt>
+              <dd>{h.time}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        {
+          site.services.map((s) => (
+            <li>
+              <a href={`/services/${s.slug}/`}>{s.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        {
+          nav
+            .filter((n) => n.href !== '/services/')
+            .map((n) => (
+              <li>
+                <a href={n.href}>{n.label}</a>
+              </li>
+            ))
+        }
+        {
+          site.social.map((s) => (
+            <li>
+              <a href={s.url} rel="me">
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <p>
+      {`© ${new Date().getFullYear()} ${legal.entityName}`}{legal.registration && <>. Registration {legal.registration}</>}{legal.vatId && <>. VAT {legal.vatId}</>}
+    </p>
+    <p class="inline-links"><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a></p>
+  </div>
+  <div class="callbar">
+    <a class="btn btn-secondary" href={telHref(c.phone)}><Icon name="phone" />Call</a>
+    <a class="btn btn-primary" href={bookHref}><Icon name="calendar" />Book</a>
+  </div>
+</footer>

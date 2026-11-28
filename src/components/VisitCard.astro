@@ -1,0 +1,22 @@
+---
+import { site, telHref, mapUrl, hoursRows } from '../lib/site.ts';
+const { contact: c } = site;
+---
+
+<section class="visit-card" aria-labelledby="visit-title">
+  <h2 id="visit-title">Opening hours</h2>
+  <dl class="hours">
+    {
+      hoursRows.map((h) => (
+        <div>
+          <dt>{h.days}</dt>
+          <dd>{h.time}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  {c.hoursNote && <p class="note">{c.hoursNote}</p>}
+  <address>{`${c.address.street}, ${c.address.locality}, ${c.address.region} ${c.address.postalCode}`}</address>
+  <p class="inline-links"><a href={mapUrl}>Get directions</a></p>
+  <a class="big-phone" href={telHref(c.phone)}>{c.phone}</a>
+</section>

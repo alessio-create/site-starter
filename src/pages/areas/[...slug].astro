@@ -1,0 +1,130 @@
+---
+// Builds /areas/ and one page per area, or nothing when areas.pages is false in site.ts.
+// Area pages must pass the swap test (npm run check runs it): real local facts, not the same text with a new town name.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import { site, img, hasAreaPages, telHref, bookHref, clip } from '../../lib/site.ts';
+import type { Area } from '../../content/schema.ts';
+
+export function getStaticPaths() {
+  if (!hasAreaPages) return [];
+  return [
+    { params: { slug: undefined }, props: { area: undefined } },
+    ...site.areas.list.map((area) => ({ params: { slug: area.slug }, props: { area } })),
+  ];
+}
+const { area } = Astro.props as { area?: Area };
+const town = site.contact.address.locality;
+const trade = site.business.trade.toLowerCase();
+const others = area ? site.areas.list.filter((a) => a.slug !== area.slug) : [];
+---
+
+{
+  area ? (
+    <Base
+      title={`${site.business.trade} for ${area.name}`}
+      description={clip(`${area.intro} ${site.business.name}, ${site.contact.address.street}, ${town}.`)}
+      path={`/areas/${area.slug}/`}
+      crumbs={[
+        { name: 'Areas', path: '/areas/' },
+        { name: area.name, path: `/areas/${area.slug}/` },
+      ]}
+    >
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">Areas served</p>
+          <h1>
+            {site.business.trade} for {area.name}
+          </h1>
+          <p class="lead">{area.intro}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={bookHref}>
+              <Icon name="calendar" />
+              Book online
+            </a>
+            <a class="btn btn-secondary" href={telHref(site.contact.phone)}>
+              <Icon name="phone" />
+              Call {site.contact.phone}
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="section tint">
+        <div class="wrap two-col" data-area-unique={area.name}>
+          <div>
+            <h2>Coming from {area.name}</h2>
+            {area.travel && (
+              <p class="lead" style="margin-top:1rem">{area.travel}</p>
+            )}
+          </div>
+          <div class="prose">
+            {area.details.map((d) => (
+              <p>{d}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="area-services">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="area-services">Services for people in {area.name}</h2>
+            {others.length > 0 && (
+              <p>
+                Also nearby:{' '}
+                {others.map((o, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={`/areas/${o.slug}/`}>{o.name}</a>
+                  </>
+                ))}
+                .
+              </p>
+            )}
+          </div>
+          <ServiceCards services={site.services} />
+        </div>
+      </section>
+      <CtaBand />
+    </Base>
+  ) : (
+    <Base
+      title={`Areas we serve around ${town}`}
+      description={clip(`${site.business.name} serves ${site.areas.list.map((a) => a.name).join(', ')} and the rest of ${town}. How to reach us from each area.`)}
+      path="/areas/"
+      crumbs={[{ name: 'Areas', path: '/areas/' }]}
+    >
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">Areas served</p>
+          <h1>Areas we serve around {town}</h1>
+          <p class="lead">
+            Our {trade} is at {site.contact.address.street}. Here is how to reach us from each area.
+          </p>
+        </div>
+      </section>
+      <section class="section tint">
+        <div class="wrap two-col">
+          <ul class="list-plain area-list">
+            {site.areas.list.map((a) => (
+              <li>
+                <a href={`/areas/${a.slug}/`}>
+                  <span>{a.name}</span>
+                  <span>{a.travel ?? 'Details'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {site.areas.map && (
+            <figure class="figure-frame">
+              <Image src={img(site.areas.map.src)} alt={site.areas.map.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 55vw, 100vw" />
+            </figure>
+          )}
+        </div>
+      </section>
+      <CtaBand />
+    </Base>
+  )
+}

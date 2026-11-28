@@ -1,0 +1,87 @@
+{
+  "cream-ink": {
+    "label": "Cream and ink: editorial, confident, for studios and consultants",
+    "colors": {
+      "bg": "#F6F2E7",
+      "surface": "#FFFDF7",
+      "surface-2": "#ECE5D3",
+      "ink": "#0E0F13",
+      "muted": "#4A4944",
+      "line": "#CFC6B0",
+      "accent": "#0F5FCC",
+      "inverse": "#0E0F13",
+      "on-inverse": "#F6F2E7"
+    },
+    "type": {
+      "font-heading": "'Space Grotesk Variable', 'Segoe UI', system-ui, sans-serif",
+      "font-body": "'Inter Variable', 'Segoe UI', system-ui, sans-serif",
+      "heading-weight": "600",
+      "heading-tracking": "-0.03em",
+      "heading-transform": "none",
+      "heading-stretch": "100%"
+    },
+    "shape": {
+      "radius": "4px",
+      "radius-button": "999px",
+      "border": "1px",
+      "shadow": "none"
+    }
+  },
+  "clinic": {
+    "label": "Clinic: calm, clean, trustworthy, for health and care practices",
+    "colors": {
+      "bg": "#F4F8F7",
+      "surface": "#FFFFFF",
+      "surface-2": "#E3EEEB",
+      "ink": "#102A27",
+      "muted": "#45605B",
+      "line": "#C9DAD6",
+      "accent": "#0B6E60",
+      "inverse": "#0F3B35",
+      "on-inverse": "#F4F8F7"
+    },
+    "type": {
+      "font-heading": "'Source Serif 4 Variable', Georgia, serif",
+      "font-body": "'Inter Variable', 'Segoe UI', system-ui, sans-serif",
+      "heading-weight": "560",
+      "heading-tracking": "-0.015em",
+      "heading-transform": "none",
+      "heading-stretch": "100%"
+    },
+    "shape": {
+      "radius": "16px",
+      "radius-button": "12px",
+      "border": "1px",
+      "shadow": "0 1px 2px rgb(16 42 39 / 0.06), 0 12px 32px rgb(16 42 39 / 0.08)"
+    }
+  },
+  "trade": {
+    "label": "Trade: bold, high contrast, for builders, plumbers, electricians",
+    "colors": {
+      "bg": "#F1F0EA",
+      "surface": "#FFFFFF",
+      "surface-2": "#E2E0D6",
+      "ink": "#111111",
+      "muted": "#3B3B38",
+      "line": "#111111",
+      "accent": "#FFC400",
+      "link": "#111111",
+      "inverse": "#111111",
+      "on-inverse": "#F1F0EA"
+    },
+    "type": {
+      "font-heading": "'Archivo Variable', 'Arial Black', system-ui, sans-serif",
+      "font-body": "'Inter Variable', 'Segoe UI', system-ui, sans-serif",
+      "heading-weight": "800",
+      "heading-tracking": "-0.01em",
+      "heading-transform": "uppercase",
+      "heading-stretch": "118%"
+    },
+    "shape": {
+      "radius": "0px",
+      "radius-button": "0px",
+      "border": "2px",
+      "shadow": "5px 5px 0 #111111"
+    }
+  }
+}

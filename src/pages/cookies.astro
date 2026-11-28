@@ -1,0 +1,48 @@
+---
+// True for this starter as shipped: no cookies, no analytics. Update it the day you add either.
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site.ts';
+
+const reviewed = site.legal.policiesReviewedOn;
+const booking = site.contact.bookingUrl && new URL(site.contact.bookingUrl).hostname;
+---
+
+<Base
+  title="Cookie policy"
+  description={`${site.business.name} does not set cookies or use analytics on this website. What changes if you book online.`}
+  path="/cookies/"
+  crumbs={[{ name: 'Cookies', path: '/cookies/' }]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Cookie policy</h1>
+      {reviewed && <p class="lead">Last updated {reviewed}.</p>}
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap prose">
+      {
+        !reviewed && (
+          <p class="to-verify">
+            [TO VERIFY with your lawyer] This page is a starting template, not legal advice. If you add analytics, chat widgets, maps or
+            video embeds, this page and possibly a consent banner must change.
+          </p>
+        )
+      }
+      <h2>Cookies on this website</h2>
+      <p>This website does not set cookies and does not use analytics, advertising or social media trackers.</p>
+      {
+        booking && (
+          <>
+            <h2>Online booking</h2>
+            <p>
+              The booking page on {booking} is run by a separate provider and may set its own cookies. Its cookie policy applies there.
+            </p>
+          </>
+        )
+      }
+      <h2>Questions</h2>
+      <p>Write to {site.contact.email} or see our <a href="/privacy/">privacy policy</a>.</p>
+    </div>
+  </section>
+</Base>

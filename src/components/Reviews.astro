@@ -1,0 +1,29 @@
+---
+// Real reviews only, each with its public source and date. The schema refuses a review without them.
+import { site } from '../lib/site.ts';
+const fmt = new Intl.DateTimeFormat(site.lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<ul class="reviews">
+  {
+    site.reviews.map((r) => (
+      <li>
+        <figure class="review">
+          {r.rating && (
+            <p class="stars">
+              <span aria-hidden="true">{'★'.repeat(r.rating)}</span>
+              <span class="sr-only">Rated {r.rating} out of 5</span>
+            </p>
+          )}
+          <blockquote>
+            <p>{r.text}</p>
+          </blockquote>
+          <figcaption>
+            <strong>{r.author}</strong>
+            {r.url ? <a href={r.url}>{r.source}</a> : r.source}, <time datetime={r.date}>{fmt.format(new Date(r.date))}</time>
+          </figcaption>
+        </figure>
+      </li>
+    ))
+  }
+</ul>
